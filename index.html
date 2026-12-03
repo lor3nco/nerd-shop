@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NERD SHOP</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.cdnfonts.com/css/minecraft-rus" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="rain-canvas"></canvas>
+
+<h1>NERD SHOP</h1>
+
+<div class="wrapper">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-cat="all">Все</div>
+    <div class="tab" data-cat="resources">Ресурсы</div>
+    <div class="tab" data-cat="food">Еда</div>
+    <div class="tab" data-cat="artifacts">Артефакты</div>
+    <div class="tab" data-cat="blocks">Блоки</div>
+  </div>
+
+  <div class="box" id="shop-box">
+        <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="cart">
+    <div class="cart-top">
+      <span>КОРЗИНА</span>
+      <span style="color:#36c968" id="total">Итого: 0 АР</span>
+    </div>
+    <div class="cart-list" id="cart-list">
+      <div style="color:#9ea6b2">Корзина пока пуста</div>
+    </div>
+    <div class="form">
+  <input
+    type="text"
+    id="nick"
+    class="nick"
+    placeholder="Твой ник в Minecraft..."
+    maxlength="16"
+  >
+
+  <input
+    type="text"
+    id="coords"
+    class="nick"
+    placeholder="Координаты сундука (X Y Z)..."
+    maxlength="40"
+  >
+
+  <button class="btn-buy" id="buy" onclick="sendOrder()">
+    Оформить заказ
+  </button>
+</div>
+	<div class="payment-hint">
+  <span>ВАЖНО:</span> После оформления заказа поставь сундук по указанным координатам и положи в него нужное количество АР. После проверки оплаты мы выдадим твои товары.
+</div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
