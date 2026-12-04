@@ -54,7 +54,7 @@ const products = [
     cat: "artifacts",
     price: 5,
     count: "",
-    img: "assets/repair-book.gif"
+    img: "assets/enchanted-book.gif"
 },
 {
     id: 7,
@@ -64,6 +64,24 @@ const products = [
     price: 3,
     count: 64,
     img: "assets/iron-ingot.png"
+},
+{
+    id: 8,
+    name: "Шёлковое касание",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 3,
+    count: "",
+    img: "assets/enchanted-book.gif"
+},
+{
+    id: 9,
+    name: "Удача 3",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 5,
+    count: "",
+    img: "assets/enchanted-book.gif"
 }
 ];
 

@@ -476,3 +476,239 @@
     width: 0 !important;
     height: 0 !important;
 }
+
+
+/* ==========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ NERD SHOP
+   ========================================== */
+
+@media (max-width: 640px) {
+
+    /* Общая страница */
+    body {
+        padding: 28px 12px 35px;
+    }
+
+    h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+        margin-bottom: 24px;
+    }
+
+    .wrapper {
+        width: 100%;
+    }
+
+    /* Категории с горизонтальной прокруткой */
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 5px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab {
+        flex: 0 0 auto;
+        padding: 11px 15px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* Витрина */
+    .box {
+        padding: 14px;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0 8px 8px 8px;
+    }
+
+    .box.rounded-tl {
+        border-top-left-radius: 8px;
+    }
+
+    /* Две карточки в ряд */
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Карточки */
+    .card {
+        padding: 14px 7px 12px;
+        min-width: 0;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    /* Иконки */
+    .slot {
+        width: 92px;
+        height: 92px;
+        margin-bottom: 13px;
+    }
+
+    .slot img {
+        width: 62px;
+        height: 62px;
+    }
+
+    .count {
+        font-size: 20px;
+        right: 5px;
+        bottom: 3px;
+    }
+
+    /* Названия товаров */
+    .title {
+        font-size: 14px;
+        min-height: 42px;
+        margin-bottom: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .sub {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* Цены */
+    .price {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    /* Кнопки и количество */
+    .controls {
+        gap: 5px;
+        max-width: 100%;
+    }
+
+    .btn-add {
+        min-width: 0;
+        padding: 9px 3px;
+        font-size: 11px;
+    }
+
+    .qty-control {
+        width: 42px;
+        flex: 0 0 42px;
+        height: 38px;
+    }
+
+    .qty {
+        font-size: 14px;
+        padding: 5px 14px 5px 2px;
+    }
+
+    .qty-arrows {
+        width: 11px;
+    }
+
+    /* Корзина */
+    .cart {
+        margin-top: 18px;
+        padding: 18px 13px;
+    }
+
+    .cart-top {
+        font-size: 16px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .cart-list {
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .cart-row {
+        padding: 11px 9px;
+        gap: 7px;
+    }
+
+    .cart-row > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .btn-del {
+        padding: 6px 9px;
+        margin-left: 5px;
+    }
+
+    /* Поля заказа */
+    .form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nick {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 12px;
+        font-size: 14px;
+    }
+
+    .btn-buy {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 15px;
+    }
+
+    /* Информация об оплате */
+    .payment-hint {
+        font-size: 11px;
+        padding: 11px;
+    }
+
+    .msg {
+        font-size: 13px;
+    }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+
+    body {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .box {
+        padding: 9px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+
+    .card {
+        padding: 12px 4px;
+    }
+
+    .slot {
+        width: 82px;
+        height: 82px;
+    }
+
+    .slot img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .title {
+        font-size: 12px;
+    }
+
+    .btn-add {
+        font-size: 10px;
+    }
+}
