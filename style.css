@@ -18,7 +18,7 @@
     overflow-x: hidden;
   }
 
-  #rain-canvas {
+  #snow-canvas {
     position: fixed;
     top: 0;
     left: 0;
@@ -521,12 +521,17 @@
     }
 
     /* Витрина */
-    .box {
-        padding: 14px;
-        max-height: none;
-        overflow: visible;
-        border-radius: 0 8px 8px 8px;
-    }
+   .box {
+       padding: 14px;
+       height: 62vh;
+       max-height: 560px;
+       min-height: 300px;
+       overflow-y: auto;
+       overflow-x: hidden;
+       -webkit-overflow-scrolling: touch;
+       overscroll-behavior-y: contain;
+       border-radius: 0 8px 8px 8px;
+   }
 
     .box.rounded-tl {
         border-top-left-radius: 8px;
@@ -710,5 +715,160 @@
 
     .btn-add {
         font-size: 10px;
+    }
+}
+
+
+/* ==========================================
+   НОВОГОДНЯЯ ГИРЛЯНДА
+   ========================================== */
+
+.holiday-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 5;
+    pointer-events: none;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 7px 3% 0;
+}
+
+
+/* Провод гирлянды */
+.holiday-garland::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: -2%;
+    width: 104%;
+    height: 0;
+
+    border-top: 2px solid #454c58;
+    opacity: 0.8;
+}
+
+/* Лампочки */
+.holiday-garland span {
+    position: relative;
+    z-index: 1;
+
+    width: 9px;
+    height: 13px;
+    flex-shrink: 0;
+
+    margin-top: 9px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    background: var(--bulb-color);
+    box-shadow:
+        0 0 5px var(--bulb-color),
+        0 0 12px var(--bulb-color),
+        0 0 20px var(--bulb-color);
+
+    animation: christmas-glow 2.5s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Цоколь лампочки */
+.holiday-garland span::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 3px;
+    top: -3px;
+    left: 2px;
+    background: #777f8b;
+    border-radius: 2px;
+}
+
+/* Цвета лампочек */
+.holiday-garland span:nth-child(4n + 1) {
+    --bulb-color: #ff4545;
+}
+
+.holiday-garland span:nth-child(4n + 2) {
+    --bulb-color: #43e879;
+}
+
+.holiday-garland span:nth-child(4n + 3) {
+    --bulb-color: #438dff;
+}
+
+.holiday-garland span:nth-child(4n) {
+    --bulb-color: #ffd34e;
+}
+
+/* Разная высота и задержка */
+
+.holiday-garland span:nth-child(2n) {
+    --delay: 0.8s;
+}
+
+.holiday-garland span:nth-child(3n + 1) {
+    --delay: 1.5s;
+}
+
+/* Мягкое переливание */
+
+@keyframes christmas-glow {
+    0%, 100% {
+        opacity: 0.75;
+        filter: brightness(1);
+        box-shadow:
+            0 0 5px var(--bulb-color),
+            0 0 12px var(--bulb-color),
+            0 0 20px var(--bulb-color);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(1.5);
+        box-shadow:
+            0 0 8px var(--bulb-color),
+            0 0 18px var(--bulb-color),
+            0 0 30px var(--bulb-color),
+            0 0 40px var(--bulb-color);
+    }
+}
+
+/* Гирлянда на мобильных устройствах */
+@media (max-width: 640px) {
+    .holiday-garland {
+        height: 38px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    /* Убираем каждую вторую лампочку */
+    .holiday-garland span:nth-child(even) {
+        display: none;
+    }
+
+    .holiday-garland span {
+        width: 6px;
+        height: 9px;
+        margin-top: 8px;
+    }
+
+    .holiday-garland span::before {
+        width: 4px;
+        height: 3px;
+        left: 1px;
+    }
+
+    /* Провод */
+    .holiday-garland::before {
+        top: 13px;
+    }
+
+    /* Немного опускаем заголовок */
+    h1 {
+        margin-top: 16px;
     }
 }

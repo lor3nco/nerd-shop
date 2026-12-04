@@ -360,58 +360,67 @@ async function sendOrder() {
   }
 }
 
-// ==========================================
-// АНИМАЦИЯ ДОЖДЯ НА ФОНЕ
-// ==========================================
-const canvas = document.getElementById("rain-canvas");
+
+/* ==========================================
+   НОВОГОДНИЙ СНЕГ НА ФОНЕ
+   ========================================== */
+
+const canvas = document.getElementById("snow-canvas");
 const ctx = canvas.getContext("2d");
 
-let w, h, drops = [];
+let w, h;
+let snowflakes = [];
 
-function initRain() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
+function initSnow() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
 
-  drops = Array.from({ length: 75 }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    len: 14 + Math.random() * 16,
-    speed: 5 + Math.random() * 6,
-    alpha: 0.08 + Math.random() * 0.14
-  }));
+    snowflakes = Array.from({ length: 110 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 1 + Math.random() * 3,
+        speed: 0.6 + Math.random() * 1.5,
+        opacity: 0.25 + Math.random() * 0.6,
+        drift: Math.random() * Math.PI * 2,
+        driftSpeed: 0.008 + Math.random() * 0.015
+    }));
 }
 
-function drawRain() {
-  ctx.clearRect(0, 0, w, h);
-  ctx.lineWidth = 2;
+function drawSnow() {
+    ctx.clearRect(0, 0, w, h);
 
-  drops.forEach(d => {
-    ctx.strokeStyle = `rgba(180, 195, 220, ${d.alpha})`;
+    snowflakes.forEach(s => {
+        s.drift += s.driftSpeed;
 
-    ctx.beginPath();
-    ctx.moveTo(d.x, d.y);
-    ctx.lineTo(
-      d.x - d.len * 0.35,
-      d.y + d.len
-    );
-    ctx.stroke();
+        s.x += Math.sin(s.drift) * 0.45;
+        s.y += s.speed;
 
-    d.x -= d.speed * 0.35;
-    d.y += d.speed;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
 
-    if (d.y > h) {
-      d.y = -20;
-      d.x = Math.random() * (w + 100);
-    }
-  });
+        ctx.fillStyle = `rgba(235, 245, 255, ${s.opacity})`;
+        ctx.shadowBlur = 5;
+        ctx.shadowColor = "rgba(210, 230, 255, 0.5)";
+        ctx.fill();
+        ctx.shadowBlur = 0;
 
-  requestAnimationFrame(drawRain);
+        if (s.y > h + 5) {
+            s.y = -5;
+            s.x = Math.random() * w;
+        }
+
+        if (s.x > w + 5) s.x = -5;
+        if (s.x < -5) s.x = w + 5;
+    });
+
+    requestAnimationFrame(drawSnow);
 }
 
-window.addEventListener("resize", initRain);
+window.addEventListener("resize", initSnow);
 
-initRain();
-drawRain();
+initSnow();
+drawSnow();
+
 
 // ==========================================
 // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
