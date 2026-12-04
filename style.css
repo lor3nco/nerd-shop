@@ -99,47 +99,6 @@
   scrollbar-color: #00cfe8 #14171d;
 }
 
-
-
-
-
-/* Дорожка скроллбара */
-.box::-webkit-scrollbar {
-    width: 9px;
-}
-
-.box::-webkit-scrollbar-track {
-    background: #14171d;
-    border-radius: 999px;
-    margin: 12px 0;
-}
-
-/* Ползунок */
-.box::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #00e5ff, #1685ff);
-    border: 2px solid #14171d;
-    border-radius: 999px;
-    min-height: 42px;
-}
-
-/* Подсветка при наведении */
-.box::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #55f0ff, #4aa5ff);
-}
-
-/* Убираем стрелочки скроллбара */
-.box::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-}
-
-
-
-
-
-
-
   .box.rounded-tl {
     border-top-left-radius: 10px;
   }
@@ -506,3 +465,14 @@
     color: #36c968;
 }
 
+/* Полностью скрываем скроллбар товаров */
+#shop-box {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+#shop-box::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
