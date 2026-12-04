@@ -244,99 +244,121 @@
     border-bottom-width: 2px;
   }
 
-  .qty-control {
-    position: relative;
-    width: 56px;
-    height: 44px;
-    flex: 0 0 56px;
-  }
+/* ==========================================
+   MINECRAFT QUANTITY CONTROL
+   ========================================== */
 
-  .qty {
+.qty-control {
+    position: relative;
+    width: 58px;
+    height: 44px;
+    flex: 0 0 58px;
+}
+
+.qty {
     appearance: textfield;
     -moz-appearance: textfield;
+
     width: 100%;
     height: 100%;
-    background-color: #14171d;
-    border: 2px solid #49505e;
-    border-radius: 6px;
+
+    background: #14171d;
+    border: 2px solid #596477;
+    border-radius: 5px;
+
     color: #ffffff;
     text-align: center;
     font-size: 17px;
-    padding: 7px 18px 7px 4px;
     font-family: inherit;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
 
-  .qty::-webkit-inner-spin-button,
-  .qty::-webkit-outer-spin-button {
+    padding: 5px 19px 5px 3px;
+
+    box-shadow:
+        inset 2px 2px 0 #090b0f,
+        inset -2px -2px 0 #252b35;
+
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.qty::-webkit-inner-spin-button,
+.qty::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
-  }
+}
 
-  .qty:focus {
+.qty:focus {
     outline: none;
-    border-color: #1d74e8;
-    box-shadow: 0 0 0 2px rgba(29, 116, 232, 0.18);
-  }
+    border-color: #3994ff;
+    box-shadow:
+        inset 2px 2px 0 #090b0f,
+        inset -2px -2px 0 #252b35,
+        0 0 7px rgba(29, 116, 232, 0.35);
+}
 
-  .qty-arrows {
+/* Контейнер стрелок */
+.qty-arrows {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    bottom: 3px;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
     width: 14px;
+
     display: flex;
     flex-direction: column;
     gap: 2px;
+
     overflow: hidden;
     border-radius: 2px;
-  }
+}
 
-  .qty-arrow {
+/* Кнопки */
+.qty-arrow {
     position: relative;
     flex: 1;
     min-height: 0;
     padding: 0;
-    border: 1px solid #49505e;
+
+    border: 1px solid #4d586b;
+    border-bottom: 2px solid #171b23;
     border-radius: 2px;
-    background: #252b35;
+
+    background: #303846;
     cursor: pointer;
+
     transition: background 0.12s, border-color 0.12s;
-  }
+}
 
-  .qty-arrow::before {
-    content: "";
+/* Символы плюс и минус */
+.qty-arrow::before {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 0;
-    height: 0;
-    transform: translate(-50%, -50%);
-    border-left: 3px solid transparent;
-    border-right: 3px solid transparent;
-  }
+    inset: 0;
 
-  .qty-up::before {
-    border-bottom: 4px solid #cfd5df;
-  }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  .qty-down::before {
-    border-top: 4px solid #cfd5df;
-  }
+    transform: none;
+    border: none;
 
-  .qty-arrow:hover {
-    background: #1d74e8;
-    border-color: #3b8ef7;
-  }
+    color: #dce8f8;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1;
+}
 
-  .qty-arrow:active {
-    background: #124ea3;
-  }
+.qty-up::before {
+    content: "+";
+}
 
-  .qty-arrow:hover::before {
-    border-bottom-color: #ffffff;
-    border-top-color: #ffffff;
-  }
+.qty-down::before {
+    content: "−";
+}
+
+/* Подсветка при наведении */
+.qty-arrow:hover::before {
+    color: #ffffff;
+}
 
   /* Корзина */
   .cart {
@@ -870,5 +892,289 @@
     /* Немного опускаем заголовок */
     h1 {
         margin-top: 16px;
+    }
+}
+
+/* ==========================================
+   ЗИМНЕЕ ОФОРМЛЕНИЕ ФОНА
+   ========================================== */
+
+body {
+    background-image:
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(100, 170, 220, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(100, 170, 220, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(100, 160, 210, 0.07),
+            transparent 55%
+        );
+}
+
+/* ==========================================
+   ГОРИЗОНТАЛЬНЫЙ ПЕРЕКЛЮЧАТЕЛЬ КОЛИЧЕСТВА
+   ========================================== */
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 140px;
+    height: 48px;
+    flex: 0 0 140px;
+
+    padding: 4px;
+    gap: 2px;
+
+    background: #171a22;
+    border: 2px solid #414958;
+    border-radius: 15px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.5),
+        0 0 5px rgba(80, 120, 170, 0.12);
+}
+
+/* Число */
+.qty {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    width: 42px;
+    height: 100%;
+
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 19px;
+    text-align: center;
+
+    box-shadow: none;
+}
+
+/* Убираем стандартные стрелки браузера */
+.qty::-webkit-inner-spin-button,
+.qty::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qty:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Контейнер кнопок */
+.qty-arrows {
+    display: contents;
+}
+
+/* Общий вид кнопок */
+.qty-arrow {
+    position: relative;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+
+    background: #303744;
+    cursor: pointer;
+
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+/* Минус слева */
+.qty-down {
+    order: 1;
+}
+
+/* Плюс справа */
+.qty-up {
+    order: 3;
+
+    background: #168d9b;
+    box-shadow:
+        0 0 8px rgba(0, 220, 235, 0.5),
+        0 0 17px rgba(0, 220, 235, 0.25);
+}
+
+/* Символы */
+.qty-arrow::before {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    transform: none;
+
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.qty-down::before {
+    content: "−";
+}
+
+.qty-up::before {
+    content: "+";
+}
+
+/* Наведение */
+.qty-down:hover {
+    background: #414b5b;
+}
+
+.qty-up:hover {
+    background: #20b8c5;
+    box-shadow:
+        0 0 10px rgba(0, 220, 235, 0.7),
+        0 0 22px rgba(0, 220, 235, 0.4);
+}
+
+.qty-arrow:active {
+    transform: scale(0.94);
+}
+
+/* Мобильная версия */
+@media (max-width: 640px) {
+    .qty-control {
+        width: 120px;
+        height: 42px;
+        flex: 0 0 120px;
+    }
+
+    .qty-arrow {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+        min-height: 29px;
+    }
+
+    .qty {
+        font-size: 16px;
+    }
+}
+
+/* Исправление расположения кнопки и количества */
+
+.controls {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-add {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 8px 5px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.qty-control {
+    width: 140px;
+    height: 48px;
+    flex: 0 0 140px;
+}
+
+/* Мобильная версия */
+@media (max-width: 640px) {
+    .controls {
+        gap: 6px;
+    }
+
+    .btn-add {
+        font-size: 12px;
+        padding: 8px 3px;
+    }
+
+    .qty-control {
+        width: 120px;
+        flex-basis: 120px;
+    }
+}
+
+/* Исправление кнопки покупки на мобильных */
+@media (max-width: 640px) {
+    .controls {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .btn-add {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 9px 2px;
+        font-size: 10px;
+        white-space: nowrap;
+        line-height: 1;
+    }
+
+    .qty-control {
+        width: 76px;
+        flex: 0 0 76px;
+        height: 40px;
+        padding: 3px;
+        gap: 1px;
+    }
+
+    .qty-arrow {
+        flex: 0 0 21px;
+        width: 21px;
+        height: 28px;
+        min-height: 28px;
+    }
+
+    .qty {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .btn-add {
+        font-size: 9px;
+    }
+
+    .qty-control {
+        width: 70px;
+        flex-basis: 70px;
+    }
+
+    .qty-arrow {
+        flex-basis: 19px;
+        width: 19px;
     }
 }
