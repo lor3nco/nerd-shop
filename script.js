@@ -9,25 +9,25 @@ const products = [
     cat: "food",
     price: 2,
     count: 32,
-    img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAACF0lEQVR42u2bvUoDQRSFx7AErSQ/lYVNCkkrVqJWlhaCgi8g2JpOnyClltZ2glqIjWClfUgXAkljYRHygwhGgkQf4J6B0SjZdb9TXmazyZd7czizE+cQQgihmGgmjm+qsj37GbLuuTeW9YvH0dQ+V4aeAihAAYr+lykp7a1njVEtFHQ/PDWtWV01rFEp85vU6OhQRh6gAEUAjY2ipLj0X9xf6aNLhzLyAEUATWX09BmFMobFpUyweUVFW1MGqGLmpHupdCgjD1CAooSa0m5+TprS2d2aqQ0aNVM7qr6GR0JhVM3myNRKhay8Xu2n0qGMPEABCoKEmtLNfs4Y0OrBilw7LuWDXvPl9l7Wjw/fTK0VDYMMSJmXL70po6JDGXmAAhQBNDaKpnlzn5sXcyem1h1UTC1XXpbXV09rwvntulZPOL/T0bPdszF1p2z3c+lQRh6gAEUxMyUVM8sbmSDz8X7z7b6pqT1S55xrPISdPPHtfSrVOzam1zsjOpSRByhAURKT0vzWZlD6+a4BKZ1fv9tUJPZD6w1rNCr90KGMPEARQAGaTpcPjZmhbu5zdBUnlZs759xlf/jjp7mhR27oUEYeoAigCYme6uHZwHNsRkkdpflt86FDGXmAIoDGT8E/6ioROafPeE4z6dChjDwCKEBTnJSUASU56dChAAUoAihA0xc9ff9tT4t706EABSgCKEIIIZQifQFRxqHU6j+bLgAAAABJRU5ErkJggg=="
+    img: "assets/golden-carrot.png" 
   },
   {
     id: 2,
     name: "1 тотем",
-    sub: "Тотем бессмертия",
+    sub: "Артефакты",
     cat: "artifacts",
     price: 2,
     count: "",
-    img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAACIElEQVR42u2cMUuCQRjHz6itaMjNRYhoaesLSAhWRJND4FJDBC1OTS0StStN0qANQUNTSOVSQlCL0tQQUbmIQzVUbgX2Ae45O833fLPff3y4O70fz+Pf57xXpRBCCCGfKODqhfKJ8WYvN7p88OBkrwPkFEABClDUsQZdGdB8aqWnG82rXNOFUZGhAAUoQBFA+9vla7UXq3Fj4XXrNT8/Tq3Hvr8+dfyeyFBKHqAIoH1mSpLq5TshlhTHTsZmrYxGWpMMpeQRQAGKKf2oqXhGi0WfM+LYdPGs4zVN60azZCgljwAKUEyphVFc3F4bzOZQi0nHdyZTk9aNkqGUPAIoQAGKy3uk7f1LLTYcDoljJUeXzkPT5UdxfqP6pcVKZCgljwAKUN9LvB/pxQMG0s2NSGxaHDsRn7Fa8/7oXIyXihUtFgoFuw5Pul9KhlLyAAUoctApmR46kG5vFLLHWmx1b8Nqbiuzse20IjE7o5JM0bSmtCcylJIHKEBBANC/13pK2omMWrejUpu3tLulxYZG5sT5tuehJknfHm4KV1btsEmbpbcAGUrJAxQB1Cetp+2HslJK5RPBpo2p1ItJTzbVqNasDKidPZGhlDxAEUB9ZErtSDKAk1SODEUABShAUUs5+7tL6fhvYW3RutNpR9IPcl50RWQoQAEKUBAA9P+1nq5kujajVIUMpeQRQAFK6/n7drQbctVmkqEABShAQdBdfQPJopqno5CQ+wAAAABJRU5ErkJggg=="
+    img: "assets/totem.png" 
   },
   {
     id: 3,
-    name: "64 изумрудов",
+    name: "64 изумруда",
     sub: "Ресурсы",
     cat: "resources",
     price: 5,
     count: 64,
-    img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAABhklEQVR42u3cPUoDURSG4au4AUEZsHIBWgm6B6tACmtTiOAeLMTKXtAmtYWCO0gvWEiCgoIECyFGsLGxiLGWOcKE/Ewiz1ue3JkhL+fwcUnupAQAAAAA+M1cqU+vpv5Y7ntV3vea11OEEkooCJ0WFspM9KfLbrh07/O80C3v357DeifV+2Ulvw4llFBCMW2hVDCAWt8vQz2mc3sT1rOTWn7tYxBUzdEHlQ4llFBCUWYoTSiAhg2r7DoIqsrog0qHGnlCCcWU7ZSiANpvnxa+/mz1oNC6RrqIP+j2Cu+qdKiRJxSEEirly6b51S6++PUjX1te0qFGHoQSSiihIJRQQjHDO6WBdkUFyTY2c7VOaulQI08oCCVUypdOo/eQL969x4tXFnWokQehhM4g4zldFp2D31nLrwv+MpNSin9kGyB8jnaPc7XDrWqwx3VowcgTCkL/fygNE1R/hVUQVFltO7y8U6lPJIB0KKGEEkrBrIZSxPqY3izW9GYxIw9CCSUUAAAAAIAcPybWV59xIpkqAAAAAElFTkSuQmCC"
+  img: "assets/emerald.png" 
   },
   {
   id: 4,
@@ -36,7 +36,35 @@ const products = [
   cat: "resources",
   price: 3,
   count: 64,
-  img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAG1BMVEUAAACyZBH61kr99V91KAL//eDclhPpsRX////Pn3eMAAAAAXRSTlMAQObYZgAAAKVJREFUeAHtzEENwzAQBdFQKIWlYAqhEAqhYAqFXf3Lt7RSrLqXSuuZ+7yDiIjof70cICBgFkbhrAICbgkmoU2zCghYHkxCqPZloU4FCFgUtHWpttzlmjoVIGBhMNRcHUJibhVqCxAQcCxzoavb7QgCAoZ6q2fBdRWuOggI2NUA1xh3qJIgIGBWH8HuDGSmLAgIOFHXhfogIKBV9ygAAgL+HBER0QeimEC/ag4PiAAAAABJRU5ErkJggg=="}
+  img: "assets/gold-ingot.png"
+  },
+  {
+    id: 5,
+    name: "64 бревна",
+    sub: "Блоки",
+    cat: "blocks",
+    price: 5,
+    count: 64,
+    img: "assets/oak-log.png"
+},
+{
+    id: 6,
+    name: "Починка",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 5,
+    count: "",
+    img: "assets/repair-book.gif"
+},
+{
+    id: 7,
+    name: "64 железа",
+    sub: "Ресурсы",
+    cat: "resources",
+    price: 3,
+    count: 64,
+    img: "assets/iron-ingot.png"
+}
 ];
 
 // ==========================================
