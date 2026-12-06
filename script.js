@@ -109,6 +109,24 @@ const products = [
     price: 5,
     count: "",
     img: "assets/netherite-upgrade.png"
+},
+{
+    id: 13,
+    name: "64 жаренной свинины",
+    sub: "Еда",
+    cat: "food",
+    price: 1,
+    count: "64",
+    img: "assets/fried-pork.png"
+},
+{
+    id: 14,
+    name: "64 кожи",
+    sub: "Ресурсы",
+    cat: "resources",
+    price: 5,
+    count: "64",
+    img: "assets/leather.png"
 }
 ];
 
