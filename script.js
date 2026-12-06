@@ -100,6 +100,15 @@ const products = [
     price: 5,
     count: "",
     img: "assets/enchanted-book.gif"
+},
+{
+    id: 12,
+    name: "Кузнечный шаблон",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 5,
+    count: "",
+    img: "assets/netherite-upgrade.png"
 }
 ];
 
