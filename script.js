@@ -127,6 +127,15 @@ const products = [
     price: 5,
     count: "64",
     img: "assets/leather.png"
+},
+{
+    id: 15,
+    name: "64 пузырька опыта",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 10,
+    count: "64",
+    img: "assets/bottle-enchanting.png"
 }
 ];
 
