@@ -34,7 +34,7 @@ const products = [
   name: "64 золота",
   sub: "Ресурсы",
   cat: "resources",
-  price: 3,
+  price: 5,
   count: 64,
   img: "assets/gold-ingot.png"
   },
