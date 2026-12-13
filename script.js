@@ -142,7 +142,7 @@ const products = [
     name: "Элитры",
     sub: "Артефакты",
     cat: "artifacts",
-    price: 150,
+    price: 120,
     count: "",
     img: "assets/elytra.png"
 },
@@ -151,7 +151,7 @@ const products = [
     name: "64 фейерверка",
     sub: "Артефакты",
     cat: "artifacts",
-    price: 10,
+    price: 5,
     count: "64",
     img: "assets/feerverk.png"
 }
