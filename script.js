@@ -136,6 +136,24 @@ const products = [
     price: 10,
     count: "64",
     img: "assets/bottle-enchanting.png"
+},
+{
+    id: 16,
+    name: "Элитры",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 150,
+    count: "",
+    img: "assets/elytra.png"
+},
+{
+    id: 17,
+    name: "64 фейерверка",
+    sub: "Артефакты",
+    cat: "artifacts",
+    price: 10,
+    count: "64",
+    img: "assets/feerverk.png"
 }
 ];
 
