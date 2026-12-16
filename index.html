@@ -1,76 +1,135 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NERD SHOP</title>
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="NERD SHOP — новогодний магазин предметов Minecraft за АР. Собери корзину, оставь координаты сундука и комментарий к заказу.">
+<title>NERD SHOP — новогодний магазин предметов Minecraft</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.cdnfonts.com/css/minecraft-rus" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<canvas id="snow-canvas"></canvas>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
 <div class="holiday-garland" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+  <svg class="garland-wire" viewBox="0 0 1200 40" preserveAspectRatio="none">
+    <path d="M0 4 Q150 60 300 4 Q450 60 600 4 Q750 60 900 4 Q1050 60 1200 4"/>
+  </svg>
+  <div class="garland-bulbs">
+    <span style="--bulb:#ff5d6c;--sag:16px;--delay:0s"></span>
+    <span style="--bulb:#ffd166;--sag:30px;--delay:.5s"></span>
+    <span style="--bulb:#46e08a;--sag:30px;--delay:1s"></span>
+    <span style="--bulb:#5b9dff;--sag:16px;--delay:1.5s"></span>
+    <span style="--bulb:#ffd166;--sag:16px;--delay:.3s"></span>
+    <span style="--bulb:#ff5d6c;--sag:30px;--delay:.8s"></span>
+    <span style="--bulb:#5b9dff;--sag:30px;--delay:1.3s"></span>
+    <span style="--bulb:#46e08a;--sag:16px;--delay:1.8s"></span>
+    <span style="--bulb:#46e08a;--sag:16px;--delay:.6s"></span>
+    <span style="--bulb:#5b9dff;--sag:30px;--delay:1.1s"></span>
+    <span style="--bulb:#ff5d6c;--sag:30px;--delay:1.6s"></span>
+    <span style="--bulb:#ffd166;--sag:16px;--delay:.1s"></span>
+    <span style="--bulb:#5b9dff;--sag:16px;--delay:.9s"></span>
+    <span style="--bulb:#46e08a;--sag:30px;--delay:1.4s"></span>
+    <span style="--bulb:#ffd166;--sag:30px;--delay:1.9s"></span>
+    <span style="--bulb:#ff5d6c;--sag:16px;--delay:.4s"></span>
+  </div>
 </div>
 
-<h1>NERD SHOP</h1>
+<header class="hero">
+  <h1>NERD SHOP</h1>
+</header>
 
-<div class="wrapper">
-  <div class="tabs" id="tabs">
-    <div class="tab active" data-cat="all">Все</div>
-    <div class="tab" data-cat="resources">Ресурсы</div>
-    <div class="tab" data-cat="food">Еда</div>
-    <div class="tab" data-cat="artifacts">Артефакты</div>
-    <div class="tab" data-cat="blocks">Блоки</div>
-  </div>
+<main class="wrapper">
+  <section class="shop" aria-label="Каталог товаров">
+    <div class="box" id="shop-box">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Категории товаров">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-cat="all">Все</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="resources">Ресурсы</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="food">Еда</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="artifacts">Артефакты</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="blocks">Блоки</button>
+      </div>
 
-  <div class="box" id="shop-box">
-        <div class="grid" id="grid"></div>
-  </div>
-
-  <div class="cart">
-    <div class="cart-top">
-      <span>КОРЗИНА</span>
-      <span style="color:#36c968" id="total">Итого: 0 АР</span>
+      <div class="grid" id="grid"></div>
     </div>
+  </section>
+
+  <aside class="cart" aria-label="Корзина">
+    <div class="cart-head">
+      <div class="cart-title">
+        Корзина
+        <span class="cart-count" id="cart-count" aria-label="Товаров в корзине">0</span>
+      </div>
+      <button class="cart-clear" id="cart-clear" type="button" onclick="clearCart()" hidden>Очистить</button>
+    </div>
+
     <div class="cart-list" id="cart-list">
-      <div style="color:#9ea6b2">Корзина пока пуста</div>
+      <div class="cart-empty">
+        <div class="cart-empty-icon">❄</div>
+        <div class="cart-empty-title">Корзина пока пуста</div>
+        <div class="cart-empty-sub">Добавь товары из каталога — они появятся здесь</div>
+      </div>
     </div>
-    <div class="form">
-  <input
-    type="text"
-    id="nick"
-    class="nick"
-    placeholder="Твой ник в Minecraft..."
-    maxlength="16"
-  >
 
-  <input
-    type="text"
-    id="coords"
-    class="nick"
-    placeholder="Координаты сундука (X Y Z)..."
-    maxlength="40"
-  >
+    <div class="cart-total">
+      <span class="cart-total-label">Итого</span>
+      <span id="total">0 АР</span>
+    </div>
 
-  <button class="btn-buy" id="buy" onclick="sendOrder()">
-    Оформить заказ
-  </button>
-</div>
-	<div class="payment-hint">
-  <span>ВАЖНО:</span> После оформления заказа поставь сундук по указанным координатам и положи в него нужное количество АР. После проверки оплаты мы выдадим твои товары.
-</div>
-    <div class="msg" id="msg"></div>
-  </div>
-</div>
+    <form class="order-form" id="order-form" novalidate>
+      <label class="field">
+        <span class="field-label">Ник в Minecraft</span>
+        <input
+          type="text"
+          id="nick"
+          class="input"
+          placeholder="Например, Steve"
+          maxlength="16"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </label>
+
+      <label class="field">
+        <span class="field-label">Координаты сундука</span>
+        <input
+          type="text"
+          id="coords"
+          class="input"
+          placeholder="X Y Z, например 120 -60 340"
+          maxlength="40"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </label>
+
+      <label class="field">
+        <span class="field-label">Комментарий к заказу <em>необязательно</em></span>
+        <textarea
+          id="comment"
+          class="input textarea"
+          rows="3"
+          maxlength="240"
+        ></textarea>
+        <span class="char-count"><span id="comment-count">0</span>/240</span>
+      </label>
+
+      <div class="payment-hint">
+        <span>Как оплатить</span>
+        После оформления поставь сундук по указанным координатам и положи в него нужное количество АР. После проверки оплаты мы выдадим твои товары.
+      </div>
+
+      <button class="btn-buy" id="buy" type="submit">Оформить заказ</button>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </aside>
+</main>
 
 <script src="script.js" defer></script>
 </body>
